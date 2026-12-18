@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./server
+    env_file: ./server/.env
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_PATH: /data/tasks.db
+      CLIENT_URL: http://localhost:8080
+    ports:
+      - "3001:3001"
+    volumes:
+      - task-data:/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./client
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  task-data:
